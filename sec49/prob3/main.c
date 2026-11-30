@@ -30,37 +30,15 @@ bin101@bin101-Inspiron-16-5635:~/code/LinuxProgrammingInterface/sec49/prob3$ dd 
 bin101@bin101-Inspiron-16-5635:~/code/LinuxProgrammingInterface/sec49/prob3$ ll file2200
 -rw-rw-r-- 1 bin101 bin101 2200 12月 22 19:25 file2200
 
-bin101@bin101-Inspiron-16-5635:~/code/LinuxProgrammingInterface/sec49/prob3$ gcc main.c
+
 bin101@bin101-Inspiron-16-5635:~/code/LinuxProgrammingInterface/sec49/prob3$ ./a.out
 page size: 4096
+accessing 2180
 value at 2180: a
+accessing 4000
 value at 4000: 
+accessing 8000
 signal(7): Bus error
-signal(7): Bus error
-signal(7): Bus error
-signal(7): Bus error # 何回も出力された。
-
-8000をコメントアウトし、handlerにexit(1)を追加して実行
-241664でセグフォが起きた。おそらく、8192~241663は偶然読み取り可能な領域だった。
-~~~~~
-value at 241658: 
-value at 241659: 
-value at 241660: 
-value at 241661: 
-value at 241662: 
-value at 241663: 
-signal(11): Segmentation fault
-
-読み取りしか許可していない共有マッピングに書き込みをやってみる。以下を追加
-```
-    char *c=addr+10;
-    *c='a';
-```
-bin101@bin101-Inspiron-16-5635:~/code/LinuxProgrammingInterface/sec49/prob3$ ./a.out
-page size: 4096
-value at 2180: a
-value at 4000: 
-signal(11): Segmentation fault
 */
 
 
@@ -71,6 +49,7 @@ void handler(int sig){
 
 void access_addr(void *addr,int idx){
     char *c=addr+idx;
+    printf("accessing %d\n", idx);
     printf("value at %d: %c\n",idx,*c);
 }
 
@@ -95,10 +74,5 @@ int main(){
     printf("page size: %d\n",page_size);
     access_addr(addr,2180);
     access_addr(addr,4000);
-    //access_addr(addr,8000);
-    // for(int i=8193;;i++){
-    //     access_addr(addr,i);
-    // }
-    char *c=addr+10;
-    *c='a';
+    access_addr(addr,8000);
 }

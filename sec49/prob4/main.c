@@ -27,6 +27,8 @@
 */
 
 int main(){
+    // input.txtを作成する
+    // input.txtの内容: ページサイズの3倍の長さの文字列で、最初のページは'a'、2ページ目は'b'、3ページ目は'c'で埋める
     int page_size=sysconf(_SC_PAGE_SIZE);
     char cs[4096*10]={};
     for(int i=0;i<3;i++){
